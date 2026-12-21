@@ -1,0 +1,22 @@
+{
+  "id": 3,
+  "title": "Nhảy qua vũng nước",
+  "hint": "Dùng thẻ Nhảy để vượt qua ô nước phía trước!",
+  "width": 5,
+  "height": 4,
+  "optimal_cards": 3,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "JUMP"],
+  "grid": [
+    ".....",
+    "..~..",
+    "..~.G",
+    "..~.."
+  ],
+  "robot": { "x": 0, "y": 2, "dir": 1 },
+  "collectibles": [
+    { "x": 1, "y": 2 }
+  ],
+  "crates": [],
+  "switches": [],
+  "gates": []
+}

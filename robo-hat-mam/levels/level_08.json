@@ -1,0 +1,29 @@
+{
+  "id": 8,
+  "title": "Đẩy thùng bấm nút",
+  "hint": "Đẩy thùng gỗ lên trên công tắc để mở cổng laser nhé!",
+  "width": 5,
+  "height": 5,
+  "optimal_cards": 7,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "INTERACT"],
+  "grid": [
+    "..#..",
+    "..#..",
+    "....G",
+    "..#..",
+    "..#.."
+  ],
+  "robot": { "x": 0, "y": 2, "dir": 1 },
+  "collectibles": [
+    { "x": 3, "y": 2 }
+  ],
+  "crates": [
+    { "id": 0, "x": 1, "y": 1 }
+  ],
+  "switches": [
+    { "id": "A", "x": 1, "y": 0, "active": false, "targets": [{ "x": 2, "y": 2 }] }
+  ],
+  "gates": [
+    { "x": 2, "y": 2, "open": false, "switch_id": "A" }
+  ]
+}

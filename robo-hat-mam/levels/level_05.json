@@ -1,0 +1,24 @@
+{
+  "id": 5,
+  "title": "Đẩy thùng lấp hố",
+  "hint": "Dùng thẻ Đẩy/Bấm để đẩy thùng gỗ xuống hố nước thành cầu!",
+  "width": 5,
+  "height": 4,
+  "optimal_cards": 4,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "INTERACT"],
+  "grid": [
+    "..#..",
+    "..~G.",
+    "..#..",
+    "..#.."
+  ],
+  "robot": { "x": 0, "y": 1, "dir": 1 },
+  "collectibles": [
+    { "x": 2, "y": 1 }
+  ],
+  "crates": [
+    { "id": 0, "x": 1, "y": 1 }
+  ],
+  "switches": [],
+  "gates": []
+}

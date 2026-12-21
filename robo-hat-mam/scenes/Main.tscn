@@ -1,0 +1,387 @@
+[gd_scene format=3 uid="uid://db6ju1cpd7gyg"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[sub_resource type="Environment" id="env_main"]
+background_mode = 1
+background_color = Color(0.62, 0.86, 0.98, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.94, 1.0, 1)
+ambient_light_energy = 0.48
+
+[sub_resource type="StyleBoxFlat" id="style_bottom"]
+bg_color = Color(0.95, 0.97, 0.99, 1)
+border_width_top = 4
+border_color = Color(0.76, 0.84, 0.92, 1)
+
+[sub_resource type="StyleBoxFlat" id="style_program_bg"]
+bg_color = Color(0.88, 0.92, 0.96, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="style_topbar"]
+bg_color = Color(0.11, 0.2, 0.3, 0.78)
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="style_status"]
+bg_color = Color(0.12, 0.19, 0.28, 0.88)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ViewportArea" type="SubViewportContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.55
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="UI/Root/ViewportArea"]
+handle_input_locally = true
+msaa_3d = 2
+screen_space_aa = 0
+size = Vector2i(720, 704)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="UI/Root/ViewportArea/SubViewport"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="UI/Root/ViewportArea/SubViewport/World"]
+transform = Transform3D(0.819152, -0.469846, 0.32899, 0, 0.573576, 0.819152, -0.573576, -0.67101, 0.469846, 4, 8, 5)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="UI/Root/ViewportArea/SubViewport/World"]
+environment = SubResource("env_main")
+
+[node name="CameraPivot" type="Node3D" parent="UI/Root/ViewportArea/SubViewport/World"]
+
+[node name="Camera3D" type="Camera3D" parent="UI/Root/ViewportArea/SubViewport/World/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 7.6, 6.2)
+fov = 44.0
+
+[node name="Board" type="Node3D" parent="UI/Root/ViewportArea/SubViewport/World"]
+
+[node name="Entities" type="Node3D" parent="UI/Root/ViewportArea/SubViewport/World"]
+
+[node name="TopBar" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("style_topbar")
+
+[node name="HBox" type="HBoxContainer" parent="UI/Root/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnLevels" type="Button" parent="UI/Root/TopBar/HBox"]
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "☰ Màn"
+
+[node name="TitleBox" type="VBoxContainer" parent="UI/Root/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LevelTitle" type="Label" parent="UI/Root/TopBar/HBox/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Màn 1: Bước đầu tiên"
+horizontal_alignment = 1
+
+[node name="LevelGoal" type="Label" parent="UI/Root/TopBar/HBox/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "Pin: 0/1  •  3★ ≤ 3 thẻ"
+horizontal_alignment = 1
+
+[node name="BtnMute" type="Button" parent="UI/Root/TopBar/HBox"]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🔊"
+
+[node name="StatusToast" type="PanelContainer" parent="UI/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.55
+anchor_right = 1.0
+anchor_bottom = 0.55
+offset_left = 20.0
+offset_top = -62.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_status")
+
+[node name="StatusLabel" type="Label" parent="UI/Root/StatusToast"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomPanel" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.55
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("style_bottom")
+
+[node name="Margin" type="MarginContainer" parent="UI/Root/BottomPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/BottomPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ProgramHeader" type="HBoxContainer" parent="UI/Root/BottomPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="LblProgram" type="Label" parent="UI/Root/BottomPanel/Margin/VBox/ProgramHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.16, 0.24, 0.34, 1)
+theme_override_font_sizes/font_size = 18
+text = "Thanh chương trình (chạm thẻ để xóa)"
+
+[node name="LblCount" type="Label" parent="UI/Root/BottomPanel/Margin/VBox/ProgramHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.45, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+text = "0 thẻ"
+
+[node name="ProgramPanel" type="PanelContainer" parent="UI/Root/BottomPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_styles/panel = SubResource("style_program_bg")
+
+[node name="ProgramScroll" type="ScrollContainer" parent="UI/Root/BottomPanel/Margin/VBox/ProgramPanel"]
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ProgramBar" type="HBoxContainer" parent="UI/Root/BottomPanel/Margin/VBox/ProgramPanel/ProgramScroll"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LblPalette" type="Label" parent="UI/Root/BottomPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.24, 0.34, 1)
+theme_override_font_sizes/font_size = 18
+text = "Kho thẻ lệnh"
+
+[node name="CardPalette" type="GridContainer" parent="UI/Root/BottomPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="ControlBar" type="HBoxContainer" parent="UI/Root/BottomPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnPlay" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_font_sizes/font_size = 20
+text = "▶ Chạy"
+
+[node name="BtnStep" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "⏭ Bước"
+
+[node name="BtnReset" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "↺ Đặt lại"
+
+[node name="BtnClear" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "🗑 Xóa"
+
+[node name="LevelModal" type="ColorRect" parent="UI/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.11, 0.18, 0.72)
+
+[node name="Center" type="CenterContainer" parent="UI/Root/LevelModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/Root/LevelModal/Center"]
+custom_minimum_size = Vector2(620, 560)
+layout_mode = 2
+theme_override_styles/panel = SubResource("style_bottom")
+
+[node name="Margin" type="MarginContainer" parent="UI/Root/LevelModal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/LevelModal/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="UI/Root/LevelModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/Root/LevelModal/Center/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.14, 0.24, 0.36, 1)
+theme_override_font_sizes/font_size = 24
+text = "Chọn màn chơi"
+
+[node name="BtnCloseLevels" type="Button" parent="UI/Root/LevelModal/Center/Panel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "✕"
+
+[node name="LevelGrid" type="GridContainer" parent="UI/Root/LevelModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="WinModal" type="ColorRect" parent="UI/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.11, 0.18, 0.72)
+
+[node name="Center" type="CenterContainer" parent="UI/Root/WinModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/Root/WinModal/Center"]
+custom_minimum_size = Vector2(500, 340)
+layout_mode = 2
+theme_override_styles/panel = SubResource("style_bottom")
+
+[node name="Margin" type="MarginContainer" parent="UI/Root/WinModal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/WinModal/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WinTitle" type="Label" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.56, 0.3, 1)
+theme_override_font_sizes/font_size = 30
+text = "Hoàn thành màn!"
+horizontal_alignment = 1
+
+[node name="WinStars" type="Label" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.68, 0.08, 1)
+theme_override_font_sizes/font_size = 44
+text = "★★★"
+horizontal_alignment = 1
+
+[node name="WinDetail" type="Label" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.3, 0.38, 1)
+theme_override_font_sizes/font_size = 18
+text = "Dùng 3/3 thẻ • Nhặt 1/1 hạt mầm"
+horizontal_alignment = 1
+
+[node name="Btns" type="HBoxContainer" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnRetry" type="Button" parent="UI/Root/WinModal/Center/Panel/Margin/VBox/Btns"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "↺ Chơi lại"
+
+[node name="BtnNext" type="Button" parent="UI/Root/WinModal/Center/Panel/Margin/VBox/Btns"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Màn tiếp →"

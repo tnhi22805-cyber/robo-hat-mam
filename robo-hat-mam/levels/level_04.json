@@ -1,0 +1,24 @@
+{
+  "id": 4,
+  "title": "Đôi bước nhảy",
+  "hint": "Nhảy qua vũng nước rồi rẽ Trái lên ô đích!",
+  "width": 5,
+  "height": 5,
+  "optimal_cards": 5,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "JUMP"],
+  "grid": [
+    "..~G.",
+    "..#..",
+    "..~..",
+    "..#..",
+    "....."
+  ],
+  "robot": { "x": 0, "y": 2, "dir": 1 },
+  "collectibles": [
+    { "x": 1, "y": 2 },
+    { "x": 3, "y": 2 }
+  ],
+  "crates": [],
+  "switches": [],
+  "gates": []
+}

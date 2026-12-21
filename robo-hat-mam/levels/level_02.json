@@ -1,0 +1,22 @@
+{
+  "id": 2,
+  "title": "Góc rẽ xanh",
+  "hint": "Đi thẳng tới góc, rẽ Trái rồi tiến về ô đích!",
+  "width": 4,
+  "height": 4,
+  "optimal_cards": 7,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT"],
+  "grid": [
+    "...G",
+    ".##.",
+    ".##.",
+    "...."
+  ],
+  "robot": { "x": 0, "y": 3, "dir": 1 },
+  "collectibles": [
+    { "x": 3, "y": 3 }
+  ],
+  "crates": [],
+  "switches": [],
+  "gates": []
+}

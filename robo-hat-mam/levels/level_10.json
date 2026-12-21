@@ -1,0 +1,30 @@
+{
+  "id": 10,
+  "title": "Đại thử thách Hạt Mầm",
+  "hint": "Đẩy thùng lấp hố → bật công tắc mở cổng → nhảy qua hố cuối!",
+  "width": 7,
+  "height": 5,
+  "optimal_cards": 9,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "JUMP", "INTERACT", "LOOP_2", "LOOP_END"],
+  "grid": [
+    "...#...",
+    "...#~..",
+    "..~.~.G",
+    "...#~..",
+    "...#..."
+  ],
+  "robot": { "x": 0, "y": 2, "dir": 1 },
+  "collectibles": [
+    { "x": 2, "y": 2 },
+    { "x": 5, "y": 2 }
+  ],
+  "crates": [
+    { "id": 0, "x": 1, "y": 2 }
+  ],
+  "switches": [
+    { "id": "A", "x": 2, "y": 1, "active": false, "targets": [{ "x": 3, "y": 2 }] }
+  ],
+  "gates": [
+    { "x": 3, "y": 2, "open": false, "switch_id": "A" }
+  ]
+}

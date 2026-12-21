@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "title": "Bước đầu tiên",
+  "hint": "Chạm thẻ Đi 3 lần rồi bấm Chạy nhé!",
+  "width": 4,
+  "height": 4,
+  "optimal_cards": 3,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT"],
+  "grid": [
+    "....",
+    "....",
+    "...G",
+    "...."
+  ],
+  "robot": { "x": 0, "y": 2, "dir": 1 },
+  "collectibles": [
+    { "x": 2, "y": 2 }
+  ],
+  "crates": [],
+  "switches": [],
+  "gates": []
+}

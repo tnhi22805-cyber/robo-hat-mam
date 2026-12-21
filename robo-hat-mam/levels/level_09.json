@@ -1,0 +1,27 @@
+{
+  "id": 9,
+  "title": "Cầu nhảy liên hoàn",
+  "hint": "Nhảy qua hố nước, bật công tắc phía trên rồi đi qua cổng!",
+  "width": 6,
+  "height": 4,
+  "optimal_cards": 7,
+  "available_cards": ["FORWARD", "LEFT", "RIGHT", "JUMP", "INTERACT"],
+  "grid": [
+    "..~.#.",
+    "..~..G",
+    "..~.#.",
+    "..~.#."
+  ],
+  "robot": { "x": 0, "y": 1, "dir": 1 },
+  "collectibles": [
+    { "x": 1, "y": 1 },
+    { "x": 3, "y": 1 }
+  ],
+  "crates": [],
+  "switches": [
+    { "id": "A", "x": 3, "y": 0, "active": false, "targets": [{ "x": 4, "y": 1 }] }
+  ],
+  "gates": [
+    { "x": 4, "y": 1, "open": false, "switch_id": "A" }
+  ]
+}
