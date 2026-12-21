@@ -352,7 +352,7 @@ func _apply_responsive_layout(card_count: int) -> void:
 	else:
 		# Mobile portrait: 3D on top, UI panel on bottom
 		var is_two_rows := card_count > 4
-		var vsplit := 0.55 if is_two_rows else 0.635
+		var vsplit := 0.54 if is_two_rows else 0.635
 		viewport_area.anchor_left = 0.0
 		viewport_area.anchor_top = 0.0
 		viewport_area.anchor_right = 1.0
@@ -390,7 +390,7 @@ func _apply_responsive_layout(card_count: int) -> void:
 		bottom_panel.offset_bottom = 0.0
 
 		card_palette.columns = 4 if card_count >= 4 else maxi(3, card_count)
-		var c_h := 136 if is_two_rows else 172
+		var c_h := 130 if is_two_rows else 168
 		for child in card_palette.get_children():
 			if child is Button:
 				child.custom_minimum_size = Vector2(0, c_h)
@@ -403,7 +403,7 @@ func _rebuild_palette() -> void:
 	var vp_size := get_viewport().get_visible_rect().size
 	var is_landscape := vp_size.x > vp_size.y
 	var is_two_rows := allowed.size() > 4
-	var card_height := (112 if is_two_rows else 128) if is_landscape else (136 if is_two_rows else 172)
+	var card_height := (112 if is_two_rows else 128) if is_landscape else (130 if is_two_rows else 168)
 
 	for raw_cmd in allowed:
 		var cmd := str(raw_cmd)
