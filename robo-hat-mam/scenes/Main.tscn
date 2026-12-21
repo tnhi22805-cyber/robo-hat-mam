@@ -110,7 +110,7 @@ theme_override_constants/separation = 10
 custom_minimum_size = Vector2(96, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "☰ Màn"
+text = "Màn"
 
 [node name="TitleBox" type="VBoxContainer" parent="UI/Root/TopBar/HBox"]
 layout_mode = 2
@@ -128,14 +128,14 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.91, 0.55, 1)
 theme_override_font_sizes/font_size = 14
-text = "Pin: 0/1  •  3★ ≤ 3 thẻ"
+text = "Mầm: 0/1  •  3 sao ≤ 3 thẻ"
 horizontal_alignment = 1
 
 [node name="BtnMute" type="Button" parent="UI/Root/TopBar/HBox"]
-custom_minimum_size = Vector2(54, 44)
+custom_minimum_size = Vector2(64, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "🔊"
+theme_override_font_sizes/font_size = 18
+text = "Loa"
 
 [node name="StatusToast" type="PanelContainer" parent="UI/Root"]
 visible = false
@@ -235,25 +235,25 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.4
 theme_override_font_sizes/font_size = 20
-text = "▶ Chạy"
+text = "Chạy"
 
 [node name="BtnStep" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "⏭ Bước"
+text = "Bước"
 
 [node name="BtnReset" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "↺ Đặt lại"
+text = "Đặt lại"
 
 [node name="BtnClear" type="Button" parent="UI/Root/BottomPanel/Margin/VBox/ControlBar"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "🗑 Xóa"
+text = "Xóa"
 
 [node name="LevelModal" type="ColorRect" parent="UI/Root"]
 visible = false
@@ -303,7 +303,7 @@ text = "Chọn màn chơi"
 custom_minimum_size = Vector2(56, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "✕"
+text = "X"
 
 [node name="LevelGrid" type="GridContainer" parent="UI/Root/LevelModal/Center/Panel/Margin/VBox"]
 layout_mode = 2
@@ -355,10 +355,11 @@ text = "Hoàn thành màn!"
 horizontal_alignment = 1
 
 [node name="WinStars" type="Label" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.68, 0.08, 1)
 theme_override_font_sizes/font_size = 44
-text = "★★★"
+text = ""
 horizontal_alignment = 1
 
 [node name="WinDetail" type="Label" parent="UI/Root/WinModal/Center/Panel/Margin/VBox"]
@@ -377,11 +378,11 @@ custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
-text = "↺ Chơi lại"
+text = "Chơi lại"
 
 [node name="BtnNext" type="Button" parent="UI/Root/WinModal/Center/Panel/Margin/VBox/Btns"]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
-text = "Màn tiếp →"
+text = "Màn tiếp >"

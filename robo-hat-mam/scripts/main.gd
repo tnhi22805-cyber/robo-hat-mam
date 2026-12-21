@@ -3,6 +3,7 @@ extends Node
 const LogicEngine = preload("res://scripts/logic_engine.gd")
 const SaveManager = preload("res://scripts/save_manager.gd")
 const SoundManager = preload("res://scripts/sound_manager.gd")
+const UIIcons = preload("res://scripts/ui_icons.gd")
 
 const TILE_SIZE := 1.0
 const ROBOT_SCENE := preload("res://scenes/Robot.tscn")
@@ -274,13 +275,12 @@ func _update_header() -> void:
 	var col := engine.get_collected_count()
 	var total_col := engine.get_total_collectibles()
 	var saved_stars := save_mgr.get_stars(id)
-	var star_str := "★".repeat(saved_stars) + "☆".repeat(3 - saved_stars)
-	level_goal_lbl.text = "🌱 %d/%d  •  3★ ≤ %d thẻ  •  %s" % [col, total_col, engine.optimal_cards, star_str]
+	level_goal_lbl.text = "Mầm: %d/%d  •  3 sao ≤ %d thẻ  •  %d/3 sao" % [col, total_col, engine.optimal_cards, saved_stars]
 	lbl_count.text = "%d / %d thẻ" % [program.size(), engine.optimal_cards]
 
 
 func _update_mute_button() -> void:
-	btn_mute.text = "🔇" if save_mgr.muted else "🔊"
+	btn_mute.text = "Tắt" if save_mgr.muted else "Loa"
 
 
 func _show_status(msg: String) -> void:
@@ -447,14 +447,11 @@ func _rebuild_palette() -> void:
 		badge.add_theme_stylebox_override("panel", _make_badge_style(badge_col, 29, 2, Color(1, 1, 1, 0.55)))
 		icon_wrap.add_child(badge)
 
-		var icon_lbl := Label.new()
-		icon_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon_lbl.text = str(meta["icon"])
-		icon_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		icon_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		icon_lbl.add_theme_font_size_override("font_size", 30)
-		icon_lbl.add_theme_color_override("font_color", Color.WHITE)
-		badge.add_child(icon_lbl)
+		var icon_center := CenterContainer.new()
+		icon_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		badge.add_child(icon_center)
+		icon_center.add_child(UIIcons.make_card_icon(cmd, Color.WHITE, Vector2(38, 38)))
 
 		# Card name
 		var name_lbl := Label.new()
@@ -535,13 +532,10 @@ func _rebuild_program_bar() -> void:
 		vbox.add_theme_constant_override("separation", 2)
 		btn.add_child(vbox)
 
-		var icon_lbl := Label.new()
-		icon_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon_lbl.text = str(meta["short"])
-		icon_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		icon_lbl.add_theme_font_size_override("font_size", 24)
-		icon_lbl.add_theme_color_override("font_color", fg)
-		vbox.add_child(icon_lbl)
+		var icon_wrap_p := CenterContainer.new()
+		icon_wrap_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vbox.add_child(icon_wrap_p)
+		icon_wrap_p.add_child(UIIcons.make_card_icon(cmd, fg, Vector2(28, 28)))
 
 		var num_wrap := CenterContainer.new()
 		num_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -647,24 +641,44 @@ func _on_open_levels() -> void:
 		var id := int(lv.get("id", i + 1))
 		var unlocked := save_mgr.is_unlocked(id)
 		var st := save_mgr.get_stars(id)
-		var star_txt := "★".repeat(st) + "☆".repeat(3 - st)
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(0, 74)
+		btn.custom_minimum_size = Vector2(0, 78)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.add_theme_font_size_override("font_size", 17)
 		if unlocked:
-			btn.text = "Màn %d\n%s" % [id, star_txt]
+			btn.text = ""
 			var bg := Color(0.18, 0.62, 0.42, 1) if st > 0 else Color(0.22, 0.52, 0.88, 1)
 			if i == current_level_idx:
 				bg = Color(0.95, 0.58, 0.14, 1)
 			_apply_button_color(btn, bg, Color.WHITE, 14)
+
+			var lv_box := VBoxContainer.new()
+			lv_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			lv_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			lv_box.alignment = BoxContainer.ALIGNMENT_CENTER
+			lv_box.add_theme_constant_override("separation", 4)
+			btn.add_child(lv_box)
+
+			var lv_lbl := Label.new()
+			lv_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			lv_lbl.text = "Màn %d" % id
+			lv_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lv_lbl.add_theme_font_size_override("font_size", 19)
+			lv_lbl.add_theme_color_override("font_color", Color.WHITE)
+			lv_box.add_child(lv_lbl)
+
+			var st_wrap := CenterContainer.new()
+			st_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			lv_box.add_child(st_wrap)
+			st_wrap.add_child(UIIcons.make_star_row(st, 3, 20.0, 5.0))
+
 			var target_idx := i
 			btn.pressed.connect(func():
 				sound_mgr.play("click")
 				load_level_by_index(target_idx)
 			)
 		else:
-			btn.text = "🔒 Màn %d" % id
+			btn.text = "Khóa - Màn %d" % id
 			btn.disabled = true
 			_apply_button_color(btn, Color(0.62, 0.67, 0.72, 1), Color.WHITE, 14)
 		level_grid.add_child(btn)
@@ -803,12 +817,19 @@ func _handle_win(earned_stars: int, my_token: int) -> void:
 		if my_token != run_token:
 			return
 
-	win_stars_lbl.text = "★".repeat(earned_stars) + "☆".repeat(3 - earned_stars)
+	win_stars_lbl.text = ""
+	for child in win_stars_lbl.get_children():
+		child.queue_free()
+	var win_star_center := CenterContainer.new()
+	win_star_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	win_star_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	win_stars_lbl.add_child(win_star_center)
+	win_star_center.add_child(UIIcons.make_star_row(earned_stars, 3, 52.0, 12.0))
 	win_detail_lbl.text = "Dùng %d/%d thẻ  •  Hạt mầm %d/%d" % [
 		program.size(), engine.optimal_cards,
 		engine.get_collected_count(), engine.get_total_collectibles()
 	]
-	btn_next.text = "Màn tiếp →" if current_level_idx + 1 < levels.size() else "Danh sách màn"
+	btn_next.text = "Màn tiếp >" if current_level_idx + 1 < levels.size() else "Danh sách màn"
 	win_modal.visible = true
 
 
